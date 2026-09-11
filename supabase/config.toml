@@ -1,0 +1,14 @@
+# Supabase Edge Function config for this project.
+#
+# review-notification is called by a Database Webhook, not by a signed-in
+# user, so it has no Supabase-issued JWT to present. verify_jwt = false
+# disables the platform gateway's JWT check for this function specifically
+# (documented Supabase pattern for webhook-triggered functions) — the
+# function is NOT left open because of this: it does its own mandatory
+# check of the x-webhook-secret header (see index.ts) and returns 401
+# itself for anything that doesn't match REVIEW_WEBHOOK_SECRET.
+#
+# If you deploy via the Dashboard instead of the CLI, the equivalent is
+# the "Enforce JWT Verification" toggle on the function — turn it off.
+[functions.review-notification]
+verify_jwt = false

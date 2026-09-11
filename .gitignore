@@ -32,9 +32,16 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# ...except documentation templates with no real secret values in them.
+!.env*.example
 
 # vercel
 .vercel
+
+# supabase CLI local state (contains a pooler connection string with
+# embedded DB credentials — never commit this)
+supabase/.temp
+supabase/.branches
 
 # typescript
 *.tsbuildinfo
