@@ -9,9 +9,9 @@ interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 }
 
 const variantStyles: Record<ButtonLinkVariant, string> = {
-  primary: "bg-primary text-primary-foreground hover:bg-primary/90",
+  primary: "bg-brand-blue text-primary-foreground hover:bg-brand-blue-hover",
   secondary:
-    "border border-border bg-surface text-foreground hover:bg-accent/40",
+    "border border-border bg-surface text-foreground hover:bg-surface-subtle",
 };
 
 export function ButtonLink({
@@ -24,7 +24,7 @@ export function ButtonLink({
   return (
     <a
       href={href}
-      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 text-base font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${variantStyles[variant]} ${className ?? ""}`}
+      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 text-base font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue ${variantStyles[variant]} ${className ?? ""}`}
       {...rest}
     >
       {children}

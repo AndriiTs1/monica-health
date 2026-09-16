@@ -6,19 +6,19 @@ import { EMAIL_HREF, PHONE_HREF, RCC } from "@/lib/constants";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-background py-8 sm:py-14 lg:py-14 xl:py-24">
+    <section className="relative overflow-hidden bg-background pt-8 pb-6 sm:pt-14 sm:pb-10 lg:pt-14 lg:pb-10 xl:pt-20 xl:pb-12">
       <Container className="grid gap-5 lg:grid-cols-[1.2fr_1fr] lg:items-stretch lg:gap-12">
         <div className="flex flex-col items-center gap-4 text-center lg:items-start lg:justify-between lg:gap-2 lg:text-left xl:gap-6">
           {/* TOP GROUP */}
           <div className="flex flex-col items-center gap-4 text-center lg:items-start lg:gap-2 lg:text-left xl:gap-6">
-            <span className="inline-flex w-fit items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-1.5 text-sm font-semibold tracking-wide text-primary uppercase">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span className="inline-flex w-fit items-center gap-2 rounded-lg border border-editorial-blue-border bg-surface px-3.5 py-1.5 text-sm font-semibold tracking-wide text-editorial-blue uppercase">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-editorial-blue" aria-hidden="true" />
               Assistenza infermieristica a domicilio
             </span>
             <h1 className="text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
               Cure professionali, direttamente a casa tua.
             </h1>
-            <p className="max-w-lg text-lg leading-relaxed text-muted">
+            <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">
               Assistenza infermieristica personalizzata a domicilio, con
               attenzione, continuità e rispetto per ogni persona.
             </p>
@@ -71,7 +71,7 @@ export function HeroSection() {
             </div>
             <a
               href="#servizi"
-              className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-primary transition-colors hover:text-primary/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-brand-blue transition-colors hover:text-brand-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
               Scopri i servizi
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -88,18 +88,18 @@ export function HeroSection() {
             <span className="text-base font-semibold text-foreground">
               Monica Ceruolo
             </span>
-            <span className="text-sm text-muted">
+            <span className="text-sm text-muted-foreground">
               Infermiera indipendente · RCC {RCC} · Lugano
             </span>
             <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
               <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 shrink-0 text-brand-blue" aria-hidden="true" />
                 Riconosciuta dalle casse malati
               </span>
-              <span className="text-muted" aria-hidden="true">
+              <span className="text-muted-foreground" aria-hidden="true">
                 ·
               </span>
-              <span className="text-muted">Contatto diretto e personale</span>
+              <span className="text-muted-foreground">Contatto diretto e personale</span>
             </span>
           </div>
         </div>
@@ -123,11 +123,11 @@ export function HeroSection() {
             <span className="text-lg font-semibold text-foreground">
               Monica Ceruolo
             </span>
-            <span className="text-sm text-muted">
+            <span className="text-sm text-muted-foreground">
               Infermiera indipendente · RCC {RCC} · Lugano
             </span>
             <span className="mt-1 flex items-center gap-1.5 text-sm font-medium text-foreground">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <ShieldCheck className="h-4 w-4 shrink-0 text-brand-blue" aria-hidden="true" />
               Riconosciuta dalle casse malati
             </span>
           </div>

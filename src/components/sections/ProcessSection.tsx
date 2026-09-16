@@ -19,15 +19,15 @@ export function ProcessSection() {
           {processSteps.map((step) => (
             <li
               key={step.number}
-              className="flex flex-col items-center gap-3 rounded-lg border border-border bg-surface p-5 text-center transition-colors hover:border-primary/40 lg:items-start lg:p-6 lg:text-left"
+              className="flex flex-col items-center gap-3 rounded-lg border border-border bg-surface p-5 text-center transition-colors hover:border-brand-blue/40 lg:items-start lg:p-6 lg:text-left"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-blue text-sm font-semibold text-primary-foreground">
                 {step.number}
               </span>
               <h3 className="text-lg font-semibold text-foreground">
                 {step.title}
               </h3>
-              <p className="text-sm leading-relaxed text-muted">
+              <p className="text-sm leading-relaxed text-muted-foreground">
                 {step.description}
               </p>
             </li>

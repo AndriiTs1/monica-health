@@ -1,25 +1,65 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf6ef;
+  /* Canvas — cool ice-grey, replacing the old warm cream architecture. */
+  --background: #f7f9fa;
   --surface: #ffffff;
-  --foreground: #262521;
-  --muted: #5f594e;
-  --primary: #2f4a3f;
-  --primary-foreground: #faf6ef;
-  --accent: #e7dccf;
-  --border: #e2d9c8;
+  --surface-subtle: #f1f6f9;
+
+  /* Typography */
+  --foreground: #20282e;
+  --muted-foreground: #626c72;
+
+  /* Primary action blue — Monica's own identity colour, calibrated off
+     the logo's dominant tone. Role: main CTA ("Chiama Monica", mobile
+     call CTA), primary interactive accents, focus rings, form submit —
+     anything that needs real visual weight but shouldn't compete with
+     the brighter WhatsApp accent below. */
+  --brand-blue: #286a9b;
+  --brand-blue-hover: #20577f;
+  --brand-blue-subtle: #eaf3f8;
+
+  /* Secondary / editorial blue — a lighter, cooler blue for places
+     brand-blue would feel too heavy: section eyebrow labels, small
+     informational icons/text, star ratings, inline status messages.
+     Same family as brand-blue, one step quieter. Matches the Hero
+     badge's own hand-tuned values exactly. */
+  /* #3279a0 — a 2%-lightness nudge down from the hand-tuned #347fa8, same
+     hue/saturation, needed to clear WCAG AA 4.5:1 for normal text on
+     both --background and --surface (the un-nudged value read 4.19:1 /
+     4.42:1). Visually indistinguishable from the original. */
+  --editorial-blue: #3279a0;
+  --editorial-blue-border: #a9cadc;
+
+  /* Foreground for text/icons placed on a brand-blue or whatsapp fill. */
+  --primary-foreground: #ffffff;
+
+  /* WhatsApp — the brightest brand accent, reserved for this one
+     channel so it reads as the single most "instant" action on the
+     page; deliberately its own token, not aliased to brand-blue. */
+  --whatsapp: #008fd5;
+  --whatsapp-hover: #007dbd;
+
+  --border: #dde4e7;
+  --border-strong: #c9d4d9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
   --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-primary: var(--primary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-hover: var(--brand-blue-hover);
+  --color-brand-blue-subtle: var(--brand-blue-subtle);
+  --color-editorial-blue: var(--editorial-blue);
+  --color-editorial-blue-border: var(--editorial-blue-border);
   --color-primary-foreground: var(--primary-foreground);
-  --color-accent: var(--accent);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --font-sans: var(--font-manrope);
 }
 
@@ -48,12 +88,12 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--primary);
+  background: var(--brand-blue-subtle);
+  color: var(--foreground);
 }
 
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--brand-blue);
   outline-offset: 2px;
 }
 
@@ -63,7 +103,7 @@ body {
   left: 1rem;
   z-index: 100;
   border-radius: 0.375rem;
-  background: var(--primary);
+  background: var(--brand-blue);
   padding: 0.75rem 1.25rem;
   font-weight: 600;
   color: var(--primary-foreground);

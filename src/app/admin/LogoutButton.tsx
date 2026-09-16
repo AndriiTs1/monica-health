@@ -45,13 +45,13 @@ export function LogoutButton({ className }: { className?: string }) {
         disabled={isLoading}
         className={
           className ??
-          "inline-flex min-h-10 items-center justify-center rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-70"
+          "inline-flex min-h-10 items-center justify-center rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-70"
         }
       >
         {isLoading ? "Uscita in corso..." : "Esci"}
       </button>
       {error ? (
-        <p role="alert" className="text-xs text-primary">
+        <p role="alert" className="text-xs text-editorial-blue">
           {error}
         </p>
       ) : null}

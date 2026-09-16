@@ -175,7 +175,7 @@ export function ReviewForm() {
       <button
         type="button"
         onClick={openDialog}
-        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
       >
         Lascia una recensione
       </button>
@@ -196,7 +196,7 @@ export function ReviewForm() {
               type="button"
               onClick={closeDialog}
               aria-label="Chiudi"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted hover:bg-accent/40 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-subtle hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -204,7 +204,13 @@ export function ReviewForm() {
 
           <div aria-live="polite" role="status">
             {statusMessage ? (
-              <p className="mt-4 rounded-md border border-border bg-background p-3 text-sm text-foreground">
+              <p
+                className={`mt-4 rounded-md border p-3 text-sm text-foreground ${
+                  isSuccess
+                    ? "border-brand-blue/30 bg-brand-blue-subtle"
+                    : "border-border bg-background"
+                }`}
+              >
                 {statusMessage}
               </p>
             ) : null}
@@ -258,10 +264,10 @@ export function ReviewForm() {
                   }
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? `${nameId}-error` : undefined}
-                  className="min-h-11 rounded-md border border-border bg-background px-3 py-2 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="min-h-11 rounded-md border border-border bg-background px-3 py-2 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
                 />
                 {errors.name ? (
-                  <p id={`${nameId}-error`} className="text-sm text-primary">
+                  <p id={`${nameId}-error`} className="text-sm text-editorial-blue">
                     {errors.name}
                   </p>
                 ) : null}
@@ -275,7 +281,7 @@ export function ReviewForm() {
                   {[1, 2, 3, 4, 5].map((star) => (
                     <label
                       key={star}
-                      className="cursor-pointer rounded-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary"
+                      className="cursor-pointer rounded-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand-blue"
                     >
                       <input
                         ref={star === 1 ? firstRatingRef : undefined}
@@ -293,7 +299,7 @@ export function ReviewForm() {
                       <Star
                         className={`h-7 w-7 ${
                           star <= values.rating
-                            ? "fill-current text-primary"
+                            ? "fill-current text-editorial-blue"
                             : "text-border"
                         }`}
                         aria-hidden="true"
@@ -302,7 +308,7 @@ export function ReviewForm() {
                   ))}
                 </div>
                 {errors.rating ? (
-                  <p className="text-sm text-primary">{errors.rating}</p>
+                  <p className="text-sm text-editorial-blue">{errors.rating}</p>
                 ) : null}
               </fieldset>
 
@@ -330,13 +336,13 @@ export function ReviewForm() {
                   }
                   aria-invalid={Boolean(errors.content)}
                   aria-describedby={contentDescribedBy}
-                  className="rounded-md border border-border bg-background px-3 py-2 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="rounded-md border border-border bg-background px-3 py-2 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
                 />
-                <p id={warningId} className="text-xs text-muted">
+                <p id={warningId} className="text-xs text-muted-foreground">
                   Per favore, non inserire informazioni mediche o dati sensibili.
                 </p>
                 {errors.content ? (
-                  <p id={`${contentId}-error`} className="text-sm text-primary">
+                  <p id={`${contentId}-error`} className="text-sm text-editorial-blue">
                     {errors.content}
                   </p>
                 ) : null}
@@ -361,14 +367,14 @@ export function ReviewForm() {
                     aria-describedby={
                       errors.consent ? `${consentId}-error` : undefined
                     }
-                    className="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-border accent-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-border accent-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
                   />
-                  <label htmlFor={consentId} className="text-sm text-muted">
+                  <label htmlFor={consentId} className="text-sm text-muted-foreground">
                     Acconsento alla pubblicazione di questa recensione sul sito.
                   </label>
                 </div>
                 {errors.consent ? (
-                  <p id={`${consentId}-error`} className="text-sm text-primary">
+                  <p id={`${consentId}-error`} className="text-sm text-editorial-blue">
                     {errors.consent}
                   </p>
                 ) : null}
@@ -377,7 +383,7 @@ export function ReviewForm() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-70"
+                className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-blue px-6 py-3 text-base font-medium text-primary-foreground transition-colors hover:bg-brand-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {isSubmitting ? "Invio..." : "Invia recensione"}
               </button>
@@ -386,7 +392,7 @@ export function ReviewForm() {
             <button
               type="button"
               onClick={closeDialog}
-              className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
               Chiudi
             </button>

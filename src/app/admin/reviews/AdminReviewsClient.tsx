@@ -57,10 +57,10 @@ export function AdminReviewsClient({
             role="tab"
             aria-selected={activeTab === tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`inline-flex min-h-10 items-center justify-center rounded-md border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+            className={`inline-flex min-h-10 items-center justify-center rounded-md border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue ${
               activeTab === tab.key
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-surface text-foreground hover:bg-accent/40"
+                ? "border-brand-blue bg-brand-blue text-primary-foreground"
+                : "border-border bg-surface text-foreground hover:bg-surface-subtle"
             }`}
           >
             {tab.label} ({counts[tab.key]})
@@ -69,7 +69,7 @@ export function AdminReviewsClient({
       </div>
 
       {visibleReviews.length === 0 ? (
-        <p className="rounded-lg border border-border bg-surface p-6 text-sm text-muted">
+        <p className="rounded-lg border border-border bg-surface p-6 text-sm text-muted-foreground">
           Nessuna recensione in questa categoria.
         </p>
       ) : (
@@ -117,7 +117,7 @@ function ReviewRow({ review }: { review: AdminReview }) {
                 key={index}
                 className={`h-3.5 w-3.5 ${
                   index < review.rating
-                    ? "fill-current text-primary"
+                    ? "fill-current text-editorial-blue"
                     : "text-border"
                 }`}
                 aria-hidden="true"
@@ -125,16 +125,16 @@ function ReviewRow({ review }: { review: AdminReview }) {
             ))}
           </span>
         </div>
-        <span className="text-xs text-muted">
+        <span className="text-xs text-muted-foreground">
           {DATE_FORMATTER.format(new Date(review.created_at))}
         </span>
       </div>
 
-      <p className="text-sm leading-relaxed text-muted">{review.content}</p>
+      <p className="text-sm leading-relaxed text-muted-foreground">{review.content}</p>
 
       <div aria-live="polite" role="status">
         {actionError ? (
-          <p className="text-sm text-primary">{actionError}</p>
+          <p className="text-sm text-editorial-blue">{actionError}</p>
         ) : null}
       </div>
 
@@ -144,7 +144,7 @@ function ReviewRow({ review }: { review: AdminReview }) {
             type="button"
             disabled={isPending}
             onClick={() => runAction(() => publishReview(review.id))}
-            className="inline-flex min-h-9 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-70"
+            className="inline-flex min-h-9 items-center justify-center rounded-md bg-brand-blue px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-brand-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-70"
           >
             Pubblica
           </button>
@@ -155,7 +155,7 @@ function ReviewRow({ review }: { review: AdminReview }) {
             type="button"
             disabled={isPending}
             onClick={() => runAction(() => hideReview(review.id))}
-            className="inline-flex min-h-9 items-center justify-center rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-70"
+            className="inline-flex min-h-9 items-center justify-center rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-70"
           >
             Nascondi
           </button>
@@ -165,7 +165,7 @@ function ReviewRow({ review }: { review: AdminReview }) {
           type="button"
           disabled={isPending}
           onClick={() => setConfirmingDelete(true)}
-          className="inline-flex min-h-9 items-center justify-center rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex min-h-9 items-center justify-center rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-70"
         >
           Elimina
         </button>
@@ -215,21 +215,21 @@ function DeleteConfirmDialog({
       >
         Eliminare questa recensione?
       </h2>
-      <p className="mt-2 text-sm text-muted">
+      <p className="mt-2 text-sm text-muted-foreground">
         Questa azione è permanente e non può essere annullata.
       </p>
       <div className="mt-5 flex justify-end gap-2">
         <button
           type="button"
           onClick={onCancel}
-          className="inline-flex min-h-10 items-center justify-center rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="inline-flex min-h-10 items-center justify-center rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
         >
           Annulla
         </button>
         <button
           type="button"
           onClick={onConfirm}
-          className="inline-flex min-h-10 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="inline-flex min-h-10 items-center justify-center rounded-md bg-brand-blue px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-brand-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
         >
           Elimina definitivamente
         </button>

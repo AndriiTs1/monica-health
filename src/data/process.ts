@@ -11,7 +11,7 @@ export const processSteps: ProcessStep[] = [
     number: "2",
     title: "Valutazione",
     description:
-      "Vengono chiariti i bisogni della persona, le indicazioni mediche e l'organizzazione dell'assistenza.",
+      "Vengono valutati i bisogni della persona, considerate le indicazioni mediche e concordata l'organizzazione dell'assistenza.",
   },
   {
     number: "3",

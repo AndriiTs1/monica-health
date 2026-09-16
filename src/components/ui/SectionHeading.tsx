@@ -21,7 +21,7 @@ export function SectionHeading({
   return (
     <div className={`flex max-w-2xl flex-col gap-3 ${alignment}`}>
       {eyebrow ? (
-        <span className="text-sm font-semibold uppercase tracking-wide text-primary">
+        <span className="text-sm font-semibold uppercase tracking-wide text-editorial-blue">
           {eyebrow}
         </span>
       ) : null}
@@ -32,7 +32,7 @@ export function SectionHeading({
         {title}
       </h2>
       {description ? (
-        <p className="text-base leading-relaxed text-muted sm:text-lg">
+        <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
           {description}
         </p>
       ) : null}

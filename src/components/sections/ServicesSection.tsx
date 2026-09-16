@@ -27,9 +27,10 @@ export function ServicesSection() {
             />
           ))}
         </div>
-        <p className="mx-auto max-w-xl text-center text-sm text-muted lg:mx-0 lg:max-w-none lg:text-left">
-          Le prestazioni vengono definite in base alle necessità della persona
-          e alle indicazioni del medico.
+        <p className="mx-auto max-w-xl text-center text-sm text-muted-foreground lg:mx-0 lg:max-w-none lg:text-left">
+          Le prestazioni vengono definite sulla base delle necessità individuali
+          della persona, attraverso una valutazione infermieristica effettuata
+          mediante lo strumento MDS-RAI Home Care.
         </p>
       </Container>
     </section>

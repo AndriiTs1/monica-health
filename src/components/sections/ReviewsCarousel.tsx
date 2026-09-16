@@ -95,7 +95,7 @@ export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
     <div className="flex flex-col gap-5 lg:gap-6">
       <div className="flex items-end justify-between gap-4">
         <div className="flex flex-col gap-3">
-          <span className="text-sm font-semibold uppercase tracking-wide text-primary">
+          <span className="text-sm font-semibold uppercase tracking-wide text-editorial-blue">
             Recensioni
           </span>
           <h2
@@ -113,7 +113,7 @@ export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
               onClick={() => scrollByDirection(-1)}
               disabled={!canScrollPrev}
               aria-label="Recensione precedente"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors enabled:hover:bg-accent/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors enabled:hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -122,7 +122,7 @@ export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
               onClick={() => scrollByDirection(1)}
               disabled={!canScrollNext}
               aria-label="Recensione successiva"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors enabled:hover:bg-accent/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors enabled:hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -155,14 +155,14 @@ export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
                       key={index}
                       className={`h-4 w-4 ${
                         index < review.rating
-                          ? "fill-current text-primary"
+                          ? "fill-current text-editorial-blue"
                           : "text-border"
                       }`}
                     />
                   ))}
                 </div>
                 <span className="sr-only">{review.rating} su 5</span>
-                <p className="text-base leading-relaxed text-muted">
+                <p className="text-base leading-relaxed text-muted-foreground">
                   &ldquo;{review.content}&rdquo;
                 </p>
                 <p className="mt-auto text-sm font-medium text-foreground">
@@ -180,7 +180,7 @@ export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
           aria-hidden="true"
         >
           <div
-            className="absolute inset-y-0 rounded-full bg-primary transition-[left,width] duration-300 ease-out"
+            className="absolute inset-y-0 rounded-full bg-brand-blue transition-[left,width] duration-300 ease-out"
             style={{
               width: `${Math.max(progress.ratio * 100, 8)}%`,
               left: `${progress.offset * 100}%`,

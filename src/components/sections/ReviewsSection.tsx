@@ -37,7 +37,7 @@ export async function ReviewsSection() {
         <Container className="flex flex-col items-center gap-3 text-center">
           <span
             id="recensioni-eyebrow"
-            className="text-sm font-semibold uppercase tracking-wide text-primary"
+            className="text-sm font-semibold uppercase tracking-wide text-editorial-blue"
           >
             Recensioni
           </span>

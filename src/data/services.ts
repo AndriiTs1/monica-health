@@ -11,9 +11,9 @@ import type { ServiceItem } from "@/types";
 export const services: ServiceItem[] = [
   {
     icon: Stethoscope,
-    title: "Cure infermieristiche",
+    title: "Valutazione e presa in carico infermieristica",
     description:
-      "Valutazione dei bisogni, controllo dei parametri e assistenza secondo le indicazioni mediche.",
+      "Valutazione dei bisogni assistenziali, definizione degli interventi e presa in carico personalizzata, in base alla situazione e alle necessità della persona.",
   },
   {
     icon: Bandage,

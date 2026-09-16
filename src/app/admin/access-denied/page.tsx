@@ -11,10 +11,10 @@ export default function AccessDeniedPage() {
       <h1 className="text-xl font-semibold text-foreground">
         Accesso non autorizzato
       </h1>
-      <p className="max-w-sm text-sm text-muted">
+      <p className="max-w-sm text-sm text-muted-foreground">
         Il tuo account non ha i permessi per gestire le recensioni.
       </p>
-      <LogoutButton className="inline-flex min-h-11 items-center justify-center rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-70" />
+      <LogoutButton className="inline-flex min-h-11 items-center justify-center rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-70" />
     </main>
   );
 }

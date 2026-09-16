@@ -56,7 +56,7 @@ export function LoginForm() {
   return (
     <div className="w-full max-w-sm rounded-xl border border-border bg-surface p-6 shadow-sm sm:p-8">
       <h1 className="text-xl font-semibold text-foreground">Monica Ceruolo</h1>
-      <p className="mt-1 text-sm text-muted">Accesso amministrazione recensioni</p>
+      <p className="mt-1 text-sm text-muted-foreground">Accesso amministrazione recensioni</p>
 
       <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4" noValidate>
         <div className="flex flex-col gap-1.5">
@@ -71,7 +71,7 @@ export function LoginForm() {
             autoComplete="username"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="min-h-11 rounded-md border border-border bg-background px-3 py-2 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="min-h-11 rounded-md border border-border bg-background px-3 py-2 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
           />
         </div>
 
@@ -90,13 +90,13 @@ export function LoginForm() {
             autoComplete="current-password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="min-h-11 rounded-md border border-border bg-background px-3 py-2 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="min-h-11 rounded-md border border-border bg-background px-3 py-2 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
           />
         </div>
 
         <div aria-live="polite" role="status">
           {error ? (
-            <p className="rounded-md border border-border bg-background p-3 text-sm text-primary">
+            <p className="rounded-md border border-border bg-background p-3 text-sm text-editorial-blue">
               {error}
             </p>
           ) : null}
@@ -105,7 +105,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={isLoading}
-          className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-70"
+          className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-blue px-6 py-3 text-base font-medium text-primary-foreground transition-colors hover:bg-brand-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-70"
         >
           {isLoading ? "Accesso in corso..." : "Accedi"}
         </button>

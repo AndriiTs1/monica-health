@@ -39,7 +39,7 @@ export default async function AdminReviewsPage() {
           <h1 className="text-lg font-semibold text-foreground">
             Monica Ceruolo
           </h1>
-          <p className="text-sm text-muted">Gestione recensioni</p>
+          <p className="text-sm text-muted-foreground">Gestione recensioni</p>
         </div>
         <LogoutButton />
       </header>

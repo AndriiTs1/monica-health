@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { faqItems } from "@/data/faq";
@@ -15,12 +16,16 @@ export function FaqSection() {
           {faqItems.map((item) => (
             <details
               key={item.question}
-              className="group rounded-lg border border-border bg-background p-4 lg:p-5"
+              className="group rounded-lg border border-border bg-surface-subtle p-4 open:border-brand-blue/30 lg:p-5"
             >
-              <summary className="cursor-pointer list-none text-base font-medium text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-medium text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
                 {item.question}
+                <ChevronDown
+                  className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180 group-open:text-brand-blue"
+                  aria-hidden="true"
+                />
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 {item.answer}
               </p>
             </details>
