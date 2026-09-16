@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { HomeLink } from "./HomeLink";
 import { MobileMenu } from "./MobileMenu";
 import { navigation } from "@/data/navigation";
-import { PHONE, PHONE_HREF, WHATSAPP_HREF } from "@/lib/constants";
+import { WHATSAPP_HREF } from "@/lib/constants";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -117,8 +117,6 @@ export function Header() {
         <MobileMenu
           id={panelId}
           navigation={navigation}
-          phone={PHONE}
-          phoneHref={PHONE_HREF}
           onClose={() => setIsMenuOpen(false)}
         />
       ) : null}
