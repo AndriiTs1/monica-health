@@ -19,7 +19,7 @@ export interface SiteConfig {
   serviceArea: string;
 }
 
-const SITE_URL_FALLBACK = "https://monica-health-alpha.vercel.app";
+const SITE_URL_FALLBACK = "https://monica-ceruolo.vercel.app";
 
 /**
  * Centralised production URL. Set NEXT_PUBLIC_SITE_URL once a permanent
@@ -52,7 +52,7 @@ export const SITE: SiteConfig = {
   addressLocality: "Figino",
   addressRegion: "Ticino",
   addressCountry: "CH",
-  serviceArea: "Regione di Lugano e zone vicine",
+  serviceArea: "Luganese",
 };
 
 // Legacy flat exports kept for backward compatibility with existing

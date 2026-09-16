@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Monica Ceruolo — Infermiera indipendente a domicilio a Lugano";
+  "Monica Ceruolo — Infermiera indipendente, assistenza a domicilio nel Luganese";
 
 export const size = {
   width: 1200,
@@ -18,100 +18,139 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "#f7f1e8",
-          color: "#24372d",
+          background: "#f7f9fa",
+          color: "#20282e",
           fontFamily: "Arial, sans-serif",
-          padding: "54px 62px",
+          padding: "58px 64px",
         }}
       >
         <div
           style={{
+            width: "66%",
+            height: "100%",
             display: "flex",
             flexDirection: "column",
-            justifyContent: "center",
-            width: "62%",
-            paddingRight: "48px",
+            justifyContent: "space-between",
+            paddingRight: 44,
           }}
         >
           <div
             style={{
-              fontSize: 22,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "#4b765f",
-              marginBottom: 24,
+              display: "flex",
+              alignItems: "center",
+              gap: 20,
             }}
           >
-            Assistenza infermieristica a domicilio
-          </div>
+            <img
+              src="https://monica-ceruolo.vercel.app/logo_icon_monica.png"
+              alt=""
+              width="94"
+              height="77"
+              style={{
+                objectFit: "contain",
+                width: 94,
+                height: 77,
+              }}
+            />
 
-          <div
-            style={{
-              fontSize: 62,
-              fontWeight: 700,
-              lineHeight: 1.05,
-              marginBottom: 18,
-            }}
-          >
-            Monica Ceruolo
-          </div>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 32,
+                  fontWeight: 700,
+                  lineHeight: 1.1,
+                }}
+              >
+                Monica Ceruolo
+              </div>
 
-          <div
-            style={{
-              fontSize: 30,
-              lineHeight: 1.25,
-              color: "#4f5f56",
-              marginBottom: 34,
-            }}
-          >
-            Infermiera indipendente
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 21,
+                  color: "#626c72",
+                  marginTop: 7,
+                }}
+              >
+                Infermiera indipendente
+              </div>
+            </div>
           </div>
 
           <div
             style={{
               display: "flex",
-              fontSize: 23,
-              lineHeight: 1.45,
-              color: "#66736c",
-              maxWidth: 610,
+              flexDirection: "column",
             }}
           >
-            Assistenza professionale e personale a domicilio a Lugano,
-            Figino e nelle zone vicine.
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                fontSize: 54,
+                fontWeight: 700,
+                lineHeight: 1.07,
+                letterSpacing: "-0.025em",
+              }}
+            >
+              <span>Assistenza infermieristica</span>
+              <span>a domicilio</span>
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                fontSize: 24,
+                lineHeight: 1.4,
+                color: "#626c72",
+                marginTop: 24,
+                maxWidth: 650,
+              }}
+            >
+              Cure professionali e personalizzate direttamente a casa.
+            </div>
           </div>
 
           <div
             style={{
               display: "flex",
-              marginTop: 38,
-              fontSize: 20,
+              borderTop: "1px solid #dde4e7",
+              paddingTop: 22,
+              fontSize: 21,
               fontWeight: 600,
-              color: "#3d6f57",
+              color: "#286a9b",
             }}
           >
-            Lugano · Ticino
+            Luganese · Ticino
           </div>
         </div>
 
         <div
           style={{
-            width: "38%",
+            width: "34%",
             height: "100%",
             display: "flex",
             alignItems: "center",
-            justifyContent: "center",
+            justifyContent: "flex-end",
           }}
         >
           <img
             src="https://monica-ceruolo.vercel.app/images/monica.png"
             alt=""
-            width="390"
-            height="500"
+            width="360"
+            height="490"
             style={{
+              width: 360,
+              height: 490,
               objectFit: "cover",
-              width: 390,
-              height: 500,
-              borderRadius: 32,
+              objectPosition: "center",
+              borderRadius: 28,
             }}
           />
         </div>
