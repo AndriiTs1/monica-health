@@ -19,7 +19,7 @@ export interface SiteConfig {
   serviceArea: string;
 }
 
-const SITE_URL_FALLBACK = "https://monica-ceruolo.vercel.app";
+const SITE_URL_FALLBACK = "https://www.monica-ceruolo.ch";
 
 /**
  * Centralised production URL. Set NEXT_PUBLIC_SITE_URL once a permanent

@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_URL } from "@/lib/constants";
 
 export const alt =
   "Monica Ceruolo — Infermiera indipendente, assistenza a domicilio nel Luganese";
@@ -42,7 +43,7 @@ export default function OpenGraphImage() {
             }}
           >
             <img
-              src="https://monica-ceruolo.vercel.app/logo_icon_monica.png"
+              src={`${SITE_URL}/logo_icon_monica.png`}
               alt=""
               width="94"
               height="77"
@@ -141,7 +142,7 @@ export default function OpenGraphImage() {
           }}
         >
           <img
-            src="https://monica-ceruolo.vercel.app/images/monica.png"
+            src={`${SITE_URL}/images/monica.png`}
             alt=""
             width="360"
             height="490"
