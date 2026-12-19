@@ -15,15 +15,15 @@ const footerIconClass =
   "flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-brand-blue-subtle text-brand-blue";
 
 const contactLinkClass =
-  "relative inline-flex w-full min-h-11 items-center justify-center rounded-sm py-1 px-12 lg:w-auto lg:justify-start lg:gap-3 lg:px-0 text-base text-foreground transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
+  "relative inline-flex w-full min-h-14 lg:min-h-11 items-center justify-center rounded-sm py-1 px-12 lg:w-auto lg:justify-start lg:gap-3 lg:px-0 text-base text-foreground transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-border bg-surface">
-      <Container className="flex flex-col gap-6 py-6 lg:gap-8 lg:py-12">
-        <div className="grid gap-6 lg:grid-cols-2 lg:gap-12">
+      <Container className="flex flex-col gap-6 py-6 max-[359px]:px-3 lg:gap-8 lg:py-12">
+        <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-12">
           {/* LEFT — identity + plain contact information (no buttons) */}
           <div className="flex flex-col items-center gap-3 text-center lg:items-start lg:text-left">
             <div className="hidden lg:block">
@@ -56,14 +56,15 @@ export function Footer() {
               track width, so short lines don't read as floating/centered). */}
           <div className="flex w-full flex-col items-center gap-4 text-center lg:items-end lg:gap-5 lg:text-left">
             <div className="flex w-full max-w-[325px] flex-col items-center gap-1.5 text-center lg:grid lg:w-max lg:justify-items-end lg:text-right">
-              <span className="text-xs font-semibold tracking-wide text-editorial-blue uppercase">
+              <span className="hidden text-xs font-semibold tracking-wide text-editorial-blue uppercase lg:block">
                 Dove lavoro
               </span>
-              <p className="relative flex w-full min-h-9 items-center justify-center px-12 text-center lg:w-max lg:justify-start lg:gap-3 lg:px-0 text-sm text-muted-foreground lg:text-right">
+              <p className="relative flex w-full min-h-14 lg:min-h-9 items-center justify-center px-12 text-center lg:w-max lg:justify-start lg:gap-3 lg:px-0 text-sm text-muted-foreground lg:text-right">
                 <span className={`${footerIconClass} absolute left-0 lg:static`} aria-hidden="true">
                   <MapPin className="h-5 w-5" strokeWidth={1.8} />
                 </span>
                 <span className="flex flex-col">
+                  <span className="text-xs font-semibold tracking-wide text-editorial-blue uppercase lg:hidden">Dove lavoro</span>
                   <span className="block">Assistenza a domicilio nel Luganese.</span>
                 </span>
               </p>

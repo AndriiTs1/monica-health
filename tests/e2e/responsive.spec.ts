@@ -144,6 +144,7 @@ test("Footer icons never overlap text", async ({ page }) => {
   }
 
   const positions: number[] = [];
+  const verticalCenters: number[] = [];
   const centers: number[] = [];
   const gaps: number[] = [];
 
@@ -161,6 +162,7 @@ test("Footer icons never overlap text", async ({ page }) => {
     expect(iconBox.y - badgeBox.y).toBeCloseTo(8, 0);
 
     positions.push(badgeBox.x);
+    verticalCenters.push(badgeBox.y + badgeBox.height / 2);
 
     const textBox = await row.evaluate((element) => {
       const walker = document.createTreeWalker(
@@ -211,6 +213,20 @@ test("Footer icons never overlap text", async ({ page }) => {
     }
   } else {
     expect(Math.abs(positions[0] - positions[2]))
+      .toBeLessThanOrEqual(1);
+
+    const phoneEmailGap = verticalCenters[1] - verticalCenters[0];
+    const emailLocationGap = verticalCenters[2] - verticalCenters[1];
+
+    console.log(
+      `Footer ${width}px: vertical gaps ` +
+      `${phoneEmailGap.toFixed(2)} / ${emailLocationGap.toFixed(2)}px`
+    );
+
+    expect(Math.abs(phoneEmailGap - 64))
+      .toBeLessThanOrEqual(1);
+
+    expect(Math.abs(emailLocationGap - 64))
       .toBeLessThanOrEqual(1);
 
     for (const center of centers) {

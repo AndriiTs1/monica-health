@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-const widths = [360, 390, 768, 1024, 1280, 1440, 1920];
+const widths = [320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440, 1920];
 const browsers = ["chromium", "firefox", "webkit"] as const;
 
 export default defineConfig({
