@@ -53,7 +53,7 @@ export function Footer() {
                 Dove lavoro
               </span>
               <p className="flex w-fit items-start gap-2 text-center text-sm text-muted-foreground lg:text-right">
-                <MapPin className="h-4 w-4 shrink-0 text-editorial-blue lg:translate-x-8" aria-hidden="true" />
+                <MapPin className="h-4 w-4 shrink-0 text-editorial-blue" aria-hidden="true" />
                 <span className="flex flex-col">
                   <span className="block">Assistenza a domicilio nel Luganese.</span>
                 </span>
