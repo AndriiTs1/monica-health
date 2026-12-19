@@ -11,8 +11,11 @@ import {
   RCC,
 } from "@/lib/constants";
 
+const footerIconClass =
+  "flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-brand-blue-subtle text-brand-blue";
+
 const contactLinkClass =
-  "inline-flex items-center gap-2 rounded-sm py-1 text-base text-foreground transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
+  "relative inline-flex w-full min-h-11 items-center justify-center rounded-sm py-1 px-12 lg:w-auto lg:justify-start lg:gap-3 lg:px-0 text-base text-foreground transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -32,13 +35,17 @@ export function Footer() {
             <p className="hidden max-w-sm text-base text-muted-foreground lg:block">
               Assistenza infermieristica a domicilio nel Luganese.
             </p>
-            <div className="flex flex-col items-center gap-2 lg:items-start">
+            <div className="flex w-full max-w-[325px] flex-col items-center gap-2 lg:w-auto lg:max-w-none lg:items-start">
               <a href={PHONE_HREF} className={contactLinkClass}>
-                <Phone className="h-4 w-4 shrink-0 text-brand-blue" aria-hidden="true" />
+                <span className={`${footerIconClass} absolute left-0 lg:static`} aria-hidden="true">
+                  <Phone className="h-5 w-5" strokeWidth={1.8} />
+                </span>
                 {PHONE}
               </a>
               <a href={EMAIL_HREF} className={contactLinkClass}>
-                <Mail className="h-4 w-4 shrink-0 text-brand-blue" aria-hidden="true" />
+                <span className={`${footerIconClass} absolute left-0 lg:static`} aria-hidden="true">
+                  <Mail className="h-5 w-5" strokeWidth={1.8} />
+                </span>
                 {EMAIL}
               </a>
             </div>
@@ -48,18 +55,22 @@ export function Footer() {
               right edge as the Header/main container (not stretched full
               track width, so short lines don't read as floating/centered). */}
           <div className="flex w-full flex-col items-center gap-4 text-center lg:items-end lg:gap-5 lg:text-left">
-            <div className="flex w-full max-w-[325px] flex-col items-center gap-1.5 text-center lg:w-[325px] lg:items-end lg:text-right">
+            <div className="flex w-full max-w-[325px] flex-col items-center gap-1.5 text-center lg:grid lg:w-max lg:justify-items-end lg:text-right">
               <span className="text-xs font-semibold tracking-wide text-editorial-blue uppercase">
                 Dove lavoro
               </span>
-              <p className="flex w-fit items-start gap-2 text-center text-sm text-muted-foreground lg:text-right">
-                <MapPin className="h-4 w-4 shrink-0 text-editorial-blue" aria-hidden="true" />
+              <p className="relative flex w-full min-h-9 items-center justify-center px-12 text-center lg:w-max lg:justify-start lg:gap-3 lg:px-0 text-sm text-muted-foreground lg:text-right">
+                <span className={`${footerIconClass} absolute left-0 lg:static`} aria-hidden="true">
+                  <MapPin className="h-5 w-5" strokeWidth={1.8} />
+                </span>
                 <span className="flex flex-col">
                   <span className="block">Assistenza a domicilio nel Luganese.</span>
                 </span>
               </p>
-              <p className="hidden justify-end gap-2 text-right text-sm font-medium text-foreground lg:flex">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-brand-blue" aria-hidden="true" />
+              <p className="relative hidden w-full min-h-9 items-center justify-end pl-12 text-right text-sm font-medium text-foreground lg:flex">
+                <span className={`${footerIconClass} absolute left-0`} aria-hidden="true">
+                  <ShieldCheck className="h-5 w-5" strokeWidth={1.8} />
+                </span>
                 Riconosciuta dalle casse malati
               </p>
             </div>

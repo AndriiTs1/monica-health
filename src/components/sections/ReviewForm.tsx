@@ -196,7 +196,7 @@ export function ReviewForm() {
               type="button"
               onClick={closeDialog}
               aria-label="Chiudi"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-subtle hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-subtle hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -281,7 +281,7 @@ export function ReviewForm() {
                   {[1, 2, 3, 4, 5].map((star) => (
                     <label
                       key={star}
-                      className="cursor-pointer rounded-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand-blue"
+                      className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand-blue"
                     >
                       <input
                         ref={star === 1 ? firstRatingRef : undefined}
