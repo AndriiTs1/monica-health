@@ -300,14 +300,32 @@ test("Review dialog and safe local validation", async ({ page }) => {
     }
   });
 
-  await page.getByRole("button", {
+  const reviewButton = page.getByRole("button", {
     name: "Lascia una recensione",
-  }).click();
+    exact: true,
+  });
+
+  await expect(reviewButton).toBeEnabled();
+  await reviewButton.click();
 
   const dialog = page.getByRole("dialog");
 
   await expect(dialog).toBeVisible();
   await insideViewport(dialog, page.viewportSize()!.width);
+
+  const nameInput = dialog.getByLabel("Nome", { exact: true });
+  const contentInput = dialog.getByLabel("Recensione", { exact: true });
+
+  await nameInput.fill("Test locale");
+  await contentInput.fill("Test locale senza invio.");
+
+  await expect(nameInput).toHaveValue("Test locale");
+  await expect(contentInput).toHaveValue("Test locale senza invio.");
+
+  await expect(dialog).toBeVisible();
+
+  await nameInput.clear();
+  await contentInput.clear();
 
   await dialog.getByRole("button", {
     name: "Invia recensione",
@@ -333,9 +351,13 @@ test("Review dialog and safe local validation", async ({ page }) => {
 });
 
 test("Review dialog touch targets", async ({ page }) => {
-  await page.getByRole("button", {
+  const reviewButton = page.getByRole("button", {
     name: "Lascia una recensione",
-  }).click();
+    exact: true,
+  });
+
+  await expect(reviewButton).toBeEnabled();
+  await reviewButton.click();
 
   const dialog = page.getByRole("dialog");
 
