@@ -277,7 +277,7 @@ export function ReviewForm() {
                 <legend className="text-sm font-medium text-foreground">
                   Valutazione
                 </legend>
-                <div className="flex items-center gap-1">
+                <div className="flex items-center justify-center gap-1">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <label
                       key={star}

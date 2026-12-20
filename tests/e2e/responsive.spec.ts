@@ -378,6 +378,47 @@ test("Review dialog touch targets", async ({ page }) => {
     expect.soft(box.width, "Star touch width").toBeGreaterThanOrEqual(44);
     expect.soft(box.height, "Star touch height").toBeGreaterThanOrEqual(44);
   }
+
+  const fieldset = await bounds(dialog.locator("fieldset"));
+  const form = await bounds(dialog.locator("form"));
+  const first = await bounds(stars.first());
+  const last = await bounds(stars.last());
+
+  const starsCenter = (first.x + last.x + last.width) / 2;
+  const fieldsetCenter = fieldset.x + fieldset.width / 2;
+  const formCenter = form.x + form.width / 2;
+
+  expect(
+    Math.abs(starsCenter - fieldsetCenter),
+    "Rating centered within fieldset",
+  ).toBeLessThanOrEqual(1);
+
+  expect(
+    Math.abs(starsCenter - formCenter),
+    "Rating centered within form",
+  ).toBeLessThanOrEqual(1);
+
+  expect(first.x).toBeGreaterThanOrEqual(form.x - 1);
+  expect(last.x + last.width).toBeLessThanOrEqual(
+    form.x + form.width + 1,
+  );
+
+  for (let i = 1; i < 5; i++) {
+    const previous = await bounds(stars.nth(i - 1));
+    const current = await bounds(stars.nth(i));
+
+    expect(
+      Math.abs(current.x - previous.x - previous.width - 4),
+      "Consistent star spacing",
+    ).toBeLessThanOrEqual(1);
+
+    expect(
+      Math.abs(current.y - first.y),
+      "Stars aligned horizontally",
+    ).toBeLessThanOrEqual(1);
+  }
+
+  await noOverflow(page);
 });
 
 test("Full page screenshot", async ({ page }, testInfo) => {
